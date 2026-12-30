@@ -1,0 +1,45 @@
+# Virtual environments
+.venv/
+venv/
+env/
+ENV/
+venv.bak/
+
+# Python build artifacts
+__pycache__/
+*.py[cod]
+*.egg-info/
+.eggs/
+build/
+dist/
+pip-wheel-metadata/
+
+# Tooling caches
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+
+# Scan reports and FIM baselines
+reports/
+output/
+scan-results/
+*.baseline
+*.baseline.json
+baseline*.json
+baselines/
+!tests/fixtures/*.baseline
+
+# Local configuration and secrets
+.env
+.env.*
+!.env.example
+secrets.json
+credentials.*
+
+# Editors and OS
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db
