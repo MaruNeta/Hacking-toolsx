@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>Account {{ user.id }}</h1>
+<table>
+  <tr><th>Name</th><td>{{ user.name }}</td></tr>
+  <tr><th>Email</th><td>{{ user.email }}</td></tr>
+  <tr><th>Role</th><td>{{ user.role }}</td></tr>
+</table>
+{% if mode == "insecure" %}
+<p>No authentication was required to view this record.</p>
+{% endif %}
+{% endblock %}

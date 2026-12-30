@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>SecOps-Toolkit Lab — {{ mode }}</title>
+  <style>
+    body { font-family: system-ui, sans-serif; max-width: 60rem; margin: 2rem auto; padding: 0 1rem; color: #222; }
+    .banner { padding: .75rem 1rem; border-radius: .25rem; margin-bottom: 1rem; }
+    .insecure { background: #fff3cd; border: 1px solid #ffcc80; }
+    .secure { background: #e7f5e9; border: 1px solid #a5d6a7; }
+    input, button { padding: .4rem .5rem; }
+    table { border-collapse: collapse; width: 100%; margin: 1rem 0; }
+    td, th { border: 1px solid #ccc; padding: .4rem .6rem; text-align: left; }
+    code { background: #f4f4f4; padding: .1rem .25rem; }
+  </style>
+</head>
+<body>
+  <div class="banner {{ mode }}">
+    <strong>{{ mode|upper }} MODE</strong>
+    {% if mode == "insecure" %}
+      Deliberately vulnerable. Do not expose this server.
+    {% else %}
+      Hardened demo: output escaping and authentication are enabled.
+    {% endif %}
+  </div>
+  <p>
+    <a href="/">Home</a> · <a href="/search?q=demo">Search</a> ·
+    <a href="/account/1">Account 1</a> · <a href="/admin">Admin</a>
+  </p>
+  <hr>
+  {% block content %}{% endblock %}
+</body>
+</html>

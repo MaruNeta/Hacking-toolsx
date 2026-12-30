@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>AppSec Learning Lab</h1>
+<p>Compare the intentionally vulnerable and hardened implementations of the same demo endpoints.</p>
+
+<h2>Demos</h2>
+<ul>
+  <li><a href="/search?q=%3Cscript%3Ealert(1)%3C/script%3E">Reflected search</a> — XSS demonstration</li>
+  <li><a href="/account/2">Account 2</a> — IDOR / missing ownership check</li>
+  <li><a href="/admin">Admin</a> — broken access control</li>
+</ul>
+
+{% if mode == "insecure" %}
+<h2>What is vulnerable</h2>
+<ul>
+  <li>The search page reflects input without HTML escaping.</li>
+  <li>Account pages are readable without authentication or ownership checks.</li>
+  <li>The admin page has no authorization check.</li>
+</ul>
+{% else %}
+<h2>What is patched</h2>
+<ul>
+  <li>Search output is HTML-escaped by Jinja2 autoescaping.</li>
+  <li>Account pages require a valid <code>X-API-Key</code> and ownership; other accounts return 404.</li>
+  <li>The admin page requires an authenticated admin; other users get 403.</li>
+</ul>
+<p>Demo keys: Alice <code>demo-alice-key</code>, Bob <code>demo-bob-key</code>, Admin <code>demo-admin-key</code>.</p>
+{% endif %}
+{% endblock %}

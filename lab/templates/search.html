@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>Reflected search</h1>
+<form method="get" action="/search">
+  <input type="search" name="q" value="{{ query }}" placeholder="Try &lt;script&gt;alert(1)&lt;/script&gt;" size="40">
+  <button type="submit">Search</button>
+</form>
+{% if query %}
+<h2>Results for {{ (query|safe) if mode == "insecure" else query }}</h2>
+<p>This demo returns a static result page.</p>
+{% endif %}
+{% endblock %}
