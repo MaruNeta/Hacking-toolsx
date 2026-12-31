@@ -89,8 +89,9 @@ def test_symlink_changes_are_detected(tmp_path: Path) -> None:
     (root / "link.txt").symlink_to(root / "target.txt")
     baseline = make_baseline(root, tmp_path / "baseline.json")
 
-    (root / "link.txt").symlink_to(root / "new-target.txt")
     (root / "new-target.txt").write_text("two\n", encoding="utf-8")
+    (root / "link.txt").unlink()
+    (root / "link.txt").symlink_to(root / "new-target.txt")
 
     result = compare_baseline(root, baseline, [])
 
